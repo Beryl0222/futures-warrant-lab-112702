@@ -1,0 +1,171 @@
+{
+  "synthetic": true,
+  "schemaVersion": 1,
+  "entities": {
+    "contract": {
+      "id": "FZ",
+      "unit": "10",
+      "basePrice": "8000",
+      "lastDelivery": "2026-12-03"
+    },
+    "buyers": [
+      {
+        "id": "B1",
+        "lots": 3,
+        "allowedWarehouses": [
+          "W1",
+          "W2"
+        ],
+        "cash": "250000"
+      },
+      {
+        "id": "B2",
+        "lots": 2,
+        "allowedWarehouses": [
+          "W1"
+        ],
+        "cash": "200000"
+      }
+    ],
+    "sellers": [
+      {
+        "id": "S1",
+        "lots": 3,
+        "margin": "30000"
+      },
+      {
+        "id": "S2",
+        "lots": 2,
+        "margin": "20000"
+      }
+    ],
+    "warrants": [
+      {
+        "id": "W01",
+        "owner": "S1",
+        "warehouse": "W1",
+        "grade": "A",
+        "lots": 3,
+        "expiry": "2026-12-10"
+      },
+      {
+        "id": "W02",
+        "owner": "S2",
+        "warehouse": "W2",
+        "grade": "B",
+        "lots": 2,
+        "expiry": "2026-12-08"
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "e001",
+      "sequence": 1,
+      "observedAt": "2026-11-27T00:00:01+00:00",
+      "type": "submit_warrant",
+      "payload": {
+        "warrant": "W01",
+        "lots": 3
+      }
+    },
+    {
+      "id": "e002",
+      "sequence": 2,
+      "observedAt": "2026-11-27T00:00:02+00:00",
+      "type": "submit_warrant",
+      "payload": {
+        "warrant": "W02",
+        "lots": 2
+      }
+    },
+    {
+      "id": "e003",
+      "sequence": 3,
+      "observedAt": "2026-11-27T00:00:03+00:00",
+      "type": "pair_request",
+      "payload": {
+        "period": "2026-12"
+      }
+    },
+    {
+      "id": "e004",
+      "sequence": 4,
+      "observedAt": "2026-11-27T00:00:04+00:00",
+      "type": "confirm",
+      "payload": {
+        "buyer": "B2",
+        "seller": "S1",
+        "lots": 2
+      }
+    },
+    {
+      "id": "e005",
+      "sequence": 5,
+      "observedAt": "2026-11-27T00:00:05+00:00",
+      "type": "warehouse_hold",
+      "payload": {
+        "warehouse": "W1",
+        "scope": "W01",
+        "reason": "quality-review"
+      }
+    },
+    {
+      "id": "e006",
+      "sequence": 6,
+      "observedAt": "2026-11-27T00:00:06+00:00",
+      "type": "replacement",
+      "payload": {
+        "original": "W01",
+        "warrant": "W03",
+        "warehouse": "W1",
+        "owner": "S1",
+        "grade": "B",
+        "lots": 2,
+        "expiry": "2026-12-10"
+      }
+    },
+    {
+      "id": "e007",
+      "sequence": 7,
+      "observedAt": "2026-11-27T00:00:07+00:00",
+      "type": "price_consent",
+      "payload": {
+        "buyer": "B2",
+        "grade": "B",
+        "premium": "-100"
+      }
+    },
+    {
+      "id": "e008",
+      "sequence": 8,
+      "observedAt": "2026-11-27T00:00:08+00:00",
+      "type": "transfer_report",
+      "payload": {
+        "warrant": "W03",
+        "lots": 1,
+        "status": "done"
+      }
+    },
+    {
+      "id": "e009",
+      "sequence": 9,
+      "observedAt": "2026-11-27T00:00:09+00:00",
+      "type": "bank_report",
+      "payload": {
+        "buyer": "B2",
+        "amount": "79000",
+        "status": "paid"
+      }
+    },
+    {
+      "id": "e010",
+      "sequence": 10,
+      "observedAt": "2026-11-27T00:00:10+00:00",
+      "type": "deadline",
+      "payload": {
+        "at": "2026-12-03T08:00:00Z"
+      }
+    }
+  ]
+}
